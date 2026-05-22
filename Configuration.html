@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ICD Project Management Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#eef2f7;
+    color:#1e293b;
+
+    /* Reduced spacing */
+    padding:16px;
+
+    /* Fit PowerPoint */
+    width:1366px;
+    height:768px;
+
+    overflow:hidden;
+}
+/* HEADER */
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:14px;
+}
+
+.header h1{
+    font-size:24px;
+    font-weight:800;
+    color:#0f172a;
+}
+
+.header p{
+    color:#64748b;
+    margin-top:4px;
+    font-size:12px;
+}
+
+.status-badge{
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:white;
+    padding:8px 14px;
+    border-radius:24px;
+    font-size:20px;
+    font-weight:600;
+}
+
+
+/* KPI */
+
+.kpi-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    margin-bottom:14px;
+}
+
+.kpi-card{
+    background:white;
+    border-radius:16px;
+    padding:14px;
+    box-shadow:0 4px 12px rgba(15,23,42,0.05);
+    position:relative;
+    overflow:hidden;
+}
+
+.kpi-card::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:4px;
+}
+
+.kpi-card.blue::before{
+    background:#2563eb;
+}
+
+.kpi-card.green::before{
+    background:#1D9E75;
+}
+
+.kpi-card.orange::before{
+    background:#EF9F27;
+}
+
+.kpi-card.purple::before{
+    background:#7c3aed;
+}
+
+.kpi-title{
+    font-size:16px;
+    color:#64748b;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    margin-bottom:8px;
+    font-weight:700;
+}
+
+.kpi-value{
+    font-size:34px;
+    font-weight:800;
+    color:#0f172a;
+}
+
+/* MAIN GRID */
+
+.main-layout{
+    display:grid;
+    grid-template-columns:68% 32%;
+    gap:14px;
+    height:800px;
+}
+
+/* DASHBOARD */
+
+.dashboard{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:24px;
+}
+
+/* CARD */
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:18px;
+    box-shadow:0 6px 20px rgba(15,23,42,0.05);
+    height:100%;
+}
+
+.card-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:14px;
+}
+
+.card-title{
+    font-size:18px;
+    font-weight:800;
+    color:#0f172a;
+}
+
+/* LEGEND */
+
+.legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:14px;
+    font-size:14px;
+    color:#475569;
+    background:#f8fafc;
+    padding:10px 12px;
+    border-radius:12px;
+}
+
+.ld{
+    width:10px;
+    height:10px;
+    border-radius:3px;
+    display:inline-block;
+    margin-right:5px;
+}
+
+/* TABLE */
+
+.hrow{
+    display:grid;
+    grid-template-columns:28px 190px 1fr 45px;
+    gap:10px;
+    font-size:14px;
+    font-weight:700;
+    color:#94a3b8;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    padding-bottom:10px;
+    border-bottom:1px solid #e2e8f0;
+    margin-bottom:6px;
+}
+
+.row{
+    display:grid;
+    grid-template-columns:28px 190px 1fr 45px;
+    gap:10px;
+    align-items:center;
+    padding:8px 0;
+    border-bottom:1px solid #f1f5f9;
+}
+
+.row:last-child{
+    border-bottom:none;
+}
+
+.num{
+    color:#94a3b8;
+    font-size:14px;
+    text-align:right;
+}
+
+.name{
+    font-size:14px;
+    font-weight:600;
+    color:#0f172a;
+}
+
+/* PROGRESS */
+
+.track{
+    background:#e2e8f0;
+    height:24px;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.fill{
+    height:100%;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    padding:0 10px;
+    font-size:14px;
+    font-weight:700;
+    color:white;
+}
+
+.pct{
+    text-align:right;
+    font-size:11px;
+    font-weight:700;
+}
+
+/* RIGHT PANEL */
+
+.side-panel{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+/* GAUGE */
+
+.summary{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.gauge-card{
+    background:white;
+    border-radius:20px;
+    padding:16px;
+    text-align:center;
+    box-shadow:0 6px 20px rgba(15,23,42,0.05);
+}
+
+.gauge-title{
+    font-size:11px;
+    color:#64748b;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    margin-bottom:12px;
+    font-weight:700;
+}
+
+.gauge{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    margin:auto;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.gauge::before{
+    content:'';
+    position:absolute;
+    width:88px;
+    height:88px;
+    background:white;
+    border-radius:50%;
+}
+
+.gauge-content{
+    position:relative;
+    z-index:2;
+    text-align:center;
+}
+
+.gauge-value{
+    font-size:24px;
+    font-weight:800;
+    color:#0f172a;
+}
+
+.gauge-sub{
+    margin-top:4px;
+    font-size:10px;
+    color:#64748b;
+}
+
+.summary-card.blue-bg{
+    background:#dbeafe;
+}
+
+.summary-card.green-bg{
+    background:#dcfce7;
+}
+
+.summary-card.yellow-bg{
+    background:#fef9c3;
+}
+
+
+.kpi-card.blue-bg{
+    background:#dbeafe;
+}
+
+.kpi-card.green-bg{
+    background:#dcfce7;
+}
+
+.kpi-card.yellow-bg{
+    background:#fef9c3;
+}
+
+
+/* HIGHLIGHT & PLAN */
+
+.info-card{
+    background:white;
+    border-radius:20px;
+    padding:18px;
+    box-shadow:0 6px 20px rgba(15,23,42,0.05);
+}
+
+.info-title{
+    font-size:16px;
+    font-weight:800;
+    margin-bottom:12px;
+}
+
+.highlight-title{
+    color:#dc2626;
+}
+
+.plan-title{
+    color:#2563eb;
+}
+
+.info-list{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.info-item{
+    background:#f8fafc;
+    border-radius:12px;
+    padding:12px;
+    border-left:4px solid;
+    font-size:11px;
+    line-height:1.5;
+    color:#334155;
+}
+
+.highlight .info-item{
+    border-color:#dc2626;
+}
+
+.plan .info-item{
+    border-color:#2563eb;
+}
+
+/* FOOTER */
+
+.footer{
+    margin-top:110px;
+    text-align:center;
+    color:#94a3b8;
+    font-size:10px;
+}
+
+@media(max-width:900px){
+
+    .hrow,
+    .row{
+        grid-template-columns:30px 180px 1fr 50px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <div>
+        <h1>Configuration  Project Dashboard</h1>
+        <p>Telecom & Facility SCADA Activities Progress Overview</p>
+    </div>
+
+    <div class="status-badge">
+        Manager View Dashboard
+    </div>
+
+</div>
+
+<!-- KPI -->
+
+<div class="kpi-grid">
+
+    <div class="kpi-card blue blue-bg">
+        <div class="kpi-title">Total Activities</div>
+        <div class="kpi-value">9</div>
+    </div>
+
+    <div class="kpi-card green green-bg">
+        <div class="kpi-title">Highest Progress</div>
+        <div class="kpi-value">75%</div>
+    </div>
+
+    <div class="kpi-card orange yellow-bg">
+        <div class="kpi-title">Average Completion</div>
+        <div class="kpi-value">47%</div>
+    </div>
+
+    <div class="kpi-card purple">
+        <div class="kpi-title">Projects</div>
+        <div class="kpi-value" style="font-size:24px;">MRTJ Phase-2</div>
+    </div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main-layout">
+
+    <div class="card">
+
+        <div class="card-header">
+
+            <div class="card-title">
+                Configuration  – Telecom and Facility SCADA Activities
+            </div>
+
+            <div class="status-badge">
+                Telecom and FSC Configuration
+            </div>
+
+        </div>
+
+        <!-- LEGEND -->
+
+        <div class="legend">
+
+            <span><span class="ld" style="background:#4C22AA;"></span>NONO — 100%</span>
+
+            <span><span class="ld" style="background:#1D9E75;"></span>NONO-C — 75%</span>
+
+            <span><span class="ld" style="background:#378ADD;"></span>NONO-B — 50%</span>
+
+            <span><span class="ld" style="background:#EF9F27;"></span>NOO — 25%</span>
+
+        </div>
+
+        <!-- TABLE -->
+
+        <div class="hrow">
+            <span>No</span>
+            <span>Activity</span>
+            <span>Progress</span>
+            <span>%</span>
+        </div>
+
+        <!-- ROWS -->
+
+        <div class="row">
+            <span class="num">1</span>
+            <span class="name">Clock System</span>
+            <div class="track">
+                <div class="fill" style="width:75%;background:#1D9E75;">NONO-C</div>
+            </div>
+            <span class="pct">75%</span>
+        </div>
+
+        <div class="row">
+            <span class="num">2</span>
+            <span class="name">EMK</span>
+            <div class="track">
+                <div class="fill" style="width:75%;background:#1D9E75;">NONO-C</div>
+            </div>
+            <span class="pct">75%</span>
+        </div>
+
+        <div class="row">
+            <span class="num">3</span>
+            <span class="name">Telephone</span>
+            <div class="track">
+                <div class="fill" style="width:75%;background:#1D9E75;">NONO-C</div>
+            </div>
+            <span class="pct">75%</span>
+        </div>
+
+        <div class="row">
+            <span class="num">4</span>
+            <span class="name">Telephone</span>
+            <div class="track">
+                <div class="fill" style="width:50%;background:#378ADD;">NONO-B</div>
+            </div>
+            <span class="pct">50%</span>
+        </div>
+
+        <div class="row">
+            <span class="num">5</span>
+            <span class="name">Public Address (PA)</span>
+            <div class="track">
+                <div class="fill" style="width:50%;background:#378ADD;">NONO-B</div>
+            </div>
+            <span class="pct">50%</span>
+        </div>
+
+        <div class="row">
+            <span class="num">6</span>
+            <span class="name">Disaster Prevention System (DPS)</span>
+            <div class="track">
+                <div class="fill" style="width:25%;background:#EF9F27;">3PV</div>
+            </div>
+            <span class="pct">25%</span>
+        </div>
+
+	<div class="row">
+            <span class="num">7</span>
+            <span class="name">FSC</span>
+             <div class="track">
+                <div class="fill" style="width:25%;background:#EF9F27;">3PV</div>
+            </div>
+            <span class="pct">25%</span>
+        </div>
+
+	<div class="row">
+            <span class="num">8</span>
+            <span class="name">DTS​</span>
+             <div class="track">
+                <div class="fill" style="width:25%;background:#EF9F27;">On Process</div>
+            </div>
+            <span class="pct">25%</span>
+        </div>
+
+
+        <div class="row">
+            <span class="num">9</span>
+            <span class="name">UPS</span>
+            <div class="track">
+                <div class="fill" style="width:25%;background:#EF9F27;">On Process</div>
+            </div>
+            <span class="pct">25%</span>
+        </div>
+
+        
+        <!-- GAUGE SECTION -->
+
+        <div class="summary">
+
+            <!-- Submitted Gauge -->
+
+            <div class="gauge-card">
+
+                <div class="gauge-title">
+                    Submitted to Bentley
+                </div>
+
+                <div class="gauge"
+                     style="background:
+                     conic-gradient(
+                     #2563eb 0% 55%,
+                     #dbeafe 55% 100%);">
+
+                    <div class="gauge-content">
+                        <div class="gauge-value">55%</div>
+                        <div class="gauge-sub">5 out of 9</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Document Gauge -->
+
+            <div class="gauge-card">
+
+                <div class="gauge-title">
+                    Document Progress
+                </div>
+
+                <div class="gauge"
+                     style="background:
+                     conic-gradient(
+                     #1D9E75 0% 47%,
+                     #dcfce7 47% 100%);">
+
+                    <div class="gauge-content">
+                        <div class="gauge-value">47%</div>
+                        <div class="gauge-sub">Overall Completion</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+ </div>
+
+<div class="side-panel">
+
+<!-- HIGHLIGHT & PLAN 
+
+<div class="info-grid">
+-->
+    <!-- HIGHLIGHT 
+
+    <div class="info-card highlight">
+
+        <div class="info-title highlight-title">
+            ⚠ Highlight
+        </div>
+
+        <div class="info-list">
+
+            <div class="info-item">
+                ICD with NONO-B status is priority to be accelerated to get NONO-C. Need support from MC to speed up other system in reviewing and signing the document.
+            </div>
+
+            <div class="info-item">
+                Need support from MC to accelerate the process of reviewing the document by 3PV.
+            </div>
+
+        </div>
+
+    </div>
+-->
+
+
+    <!-- PLAN 
+
+    <div class="info-card plan">
+
+        <div class="info-title plan-title">
+            📌 Plan
+        </div>
+
+        <div class="info-list">
+
+            <div class="info-item">
+                Accelerate the response for Employer/OCG comment to all ICD and DID comment.
+            </div>
+
+            <div class="info-item">
+                Discuss and clarify interface with Power SCADA (SBS and PDS) related with OFC.
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+-->
+
+<!-- FOOTER -->
+
+<div class="footer">
+    MRTJ Phase-2 Integrated Management Dashboard • Updated 2026
+</div>
+
+</body>
+</html>
